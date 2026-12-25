@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GujaratOldMobileHub - ગુજરાતનું વિશ્વસનીય સેકન્ડ-હેન્ડ મોબાઈલ માર્કેટ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Gujarati & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Gujarati"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Trust Bar -->
+    <div class="bg-brand-900 text-white text-xs py-1.5 px-4 text-center font-medium">
+        <span>🛡️ સુરક્ષિત ડીલ: ફોન ખરીદતા પહેલા રૂબરૂ મળીને ઓરિજિનલ બિલ અને ફોન ચેક કરો. અગાઉથી ઓનલાઈન પેમેન્ટ ન કરવું.</span>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo & Tagline -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-brand-600 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-md">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
+                            Gujarat<span class="text-brand-600">OldMobile</span>Hub
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">
+                            ગુજરાતનું વિશ્વસનીય સેકન્ડ-હેન્ડ મોબાઈલ માર્કેટ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openSellModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold px-3.5 py-2.5 sm:px-5 sm:py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all transform active:scale-95 text-sm sm:text-base">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span>મોબાઈલ વેચો <span class="hidden md:inline font-normal text-amber-100">(Sell Mobile)</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Search Filter Section -->
+    <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 pt-6 pb-8 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 mb-2">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> સમગ્ર ગુજરાતમાં સીધી લે-વેચ (0% કમિશન)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    તમારા બજેટમાં શ્રેષ્ઠ જૂનો મોબાઈલ શોધો અથવા વેચો
+                </h2>
+            </div>
+
+            <!-- Search & Filter Box -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-md border border-slate-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
+                    <!-- Keyword Search -->
+                    <div class="lg:col-span-4 relative">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">મોબાઈલ કે શહેર શોધો (Search)</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="દા.ત. iPhone 13, Samsung, Tharad..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">કંપની / બ્રાન્ડ (Brand)</label>
+                        <select id="brandFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                            <option value="ALL">બધી બ્રાન્ડ (All Brands)</option>
+                            <option value="Apple">Apple / iPhone</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Vivo">Vivo</option>
+                            <option value="Oppo">Oppo</option>
+                            <option value="OnePlus">OnePlus</option>
+                            <option value="Xiaomi">Xiaomi / Redmi</option>
+                            <option value="Realme">Realme</option>
+                        </select>
+                    </div>
+
+                    <!-- City / District Filter -->
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">શહેર / જિલ્લો (City)</label>
+                        <select id="cityFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                            <option value="ALL">સમગ્ર ગુજરાત (All Gujarat)</option>
+                            <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
+                            <option value="Surat">સુરત (Surat)</option>
+                            <option value="Vadodara">વડોદરા (Vadodara)</option>
+                            <option value="Rajkot">રાજકોટ (Rajkot)</option>
+                            <option value="Tharad">થરાદ (Tharad - Banaskantha)</option>
+                            <option value="Palanpur">પાલનપુર (Palanpur - Banaskantha)</option>
+                            <option value="Mehsana">મહેસાણા (Mehsana)</option>
+                            <option value="Bhavnagar">ભાવનગર (Bhavnagar)</option>
+                            <option value="Jamnagar">જામનગર (Jamnagar)</option>
+                            <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">કિંમત (Price Range)</label>
+                        <select id="priceFilter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                            <option value="ALL">બધી કિંમત (All)</option>
+                            <option value="UNDER_10K">₹10,000 થી ઓછી</option>
+                            <option value="10K_20K">₹10,000 - ₹20,000</option>
+                            <option value="20K_40K">₹20,000 - ₹40,000</option>
+                            <option value="ABOVE_40K">₹40,000 થી વધુ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Brand Pills & Sort Bar -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto">
+                        <span class="text-xs text-slate-400 font-medium mr-1 shrink-0">ઝડપી પસંદ:</span>
+                        <button onclick="quickBrand('ALL')" class="brand-pill active px-3 py-1 rounded-full text-xs font-semibold bg-brand-600 text-white transition shrink-0">બધા</button>
+                        <button onclick="quickBrand('Apple')" class="brand-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">iPhone</button>
+                        <button onclick="quickBrand('Samsung')" class="brand-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">Samsung</button>
+                        <button onclick="quickBrand('Vivo')" class="brand-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">Vivo</button>
+                        <button onclick="quickBrand('OnePlus')" class="brand-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">OnePlus</button>
+                        <button onclick="quickBrand('Xiaomi')" class="brand-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">Redmi</button>
+                    </div>
+
+                    <div class="flex items-center gap-2 ml-auto">
+                        <label class="text-xs text-slate-500 font-medium">ક્રમ (Sort):</label>
+                        <select id="sortFilter" onchange="applyFilters()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="NEWEST">નવી જાહેરાત પહેલા (Newest)</option>
+                            <option value="PRICE_LOW">ઓછી કિંમત પહેલા (Low to High)</option>
+                            <option value="PRICE_HIGH">વધુ કિંમત પહેલા (High to Low)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Listings Grid -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                    ઉપલબ્ધ જૂના મોબાઈલ (<span id="listingCount" class="text-brand-600">0</span>)
+                </h3>
+                <p class="text-xs text-slate-500">કોઈ પણ મોબાઈલ પર ક્લિક કરીને પૂરી વિગત અને વેચનારનો નંબર જુઓ</p>
+            </div>
+            <button onclick="resetDemoData()" class="text-xs text-slate-400 hover:text-slate-600 underline" title="મૂળ ડેમો ડેટા પાછો લાવો">
+                ડેમો ડેટા રીસેટ કરો
+            </button>
+        </div>
+
+        <!-- Mobile Cards Grid -->
+        <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-800 mb-1">કોઈ મોબાઈલ મળ્યો નથી</h4>
+            <p class="text-sm text-slate-500 mb-5">તમારા ફિલ્ટર મુજબ કોઈ મોબાઈલ ઉપલબ્ધ નથી. ફિલ્ટર બદલીને ફરી પ્રયાસ કરો.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-brand-600 text-white text-sm font-semibold rounded-xl hover:bg-brand-700 transition">
+                બધા મોબાઈલ બતાવો
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer with Safety Guidelines -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">GujaratOldMobileHub</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ગુજરાતના દરેક શહેર અને ગામના લોકો માટે જૂના મોબાઈલ સીધા ખરીદવા અને વેચવાનું સૌથી સરળ અને વિશ્વસનીય ઓનલાઈન પ્લેટફોર્મ.
+                    </p>
+                </div>
+
+                <!-- Buyer Safety Tips -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> ખરીદનાર માટે સુરક્ષા ટિપ્સ
+                    </h4>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• ફોન લેતી વખતે ઓરિજિનલ બિલ અને બોક્સ અવશ્ય તપાસો.</li>
+                        <li>• IMEI નંબર (*#06#) ચેક કરીને બિલ સાથે મેચ કરો.</li>
+                        <li>• જાહેર સ્થળે રૂબરૂ મળીને ફોન ચેક કર્યા પછી જ પૈસા ચૂકવો.</li>
+                        <li>• ફોન જોયા વગર કોઈને પણ એડવાન્સ ઓનલાઈન પેમેન્ટ ન કરવું.</li>
+                    </ul>
+                </div>
+
+                <!-- Seller Guidelines -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <i data-lucide="tag" class="w-4 h-4 text-amber-400"></i> વેચનાર માટે સૂચનાઓ
+                    </h4>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li>• મોબાઈલના આગળ-પાછળના ચોખ્ખા અને સાચા ફોટા જ અપલોડ કરો.</li>
+                        <li>• ફોનમાં કોઈ ખામી કે સ્ક્રેચ હોય તો સ્પષ્ટ વિગતમાં લખો.</li>
+                        <li>• વ્યાજબી કિંમત રાખવાથી તમારો ફોન ઝડપથી વેચાશે.</li>
+                        <li>• ફોન વેચાઈ ગયા બાદ વેબસાઈટ પરથી જાહેરાત દૂર કરો.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 GujaratOldMobileHub. સર્વ હક્ક સ્વાધીન.</p>
+                <p>Made with ❤️ for Gujarat</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SELL MOBILE MODAL ==================== -->
+    <div id="sellModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-brand-600 to-indigo-600 px-6 py-4 flex items-center justify-between text-white">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold">તમારો જૂનો મોબાઈલ વેચવા મૂકો</h3>
+                    <p class="text-xs text-brand-100">ફ્રીમાં જાહેરાત મૂકો અને સીધા ખરીદનાર સાથે વાત કરો</p>
+                </div>
+                <button onclick="closeSellModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="sellForm" onsubmit="handleSellSubmit(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <!-- Image Upload Section -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">મોબાઈલનો ફોટો અપલોડ કરો (Photo Upload) *</label>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <label for="mobileImageInput" class="w-full sm:w-44 h-36 border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl flex flex-col items-center justify-center cursor-pointer bg-slate-50 hover:bg-brand-50/40 transition overflow-hidden relative group">
+                            <img id="imagePreview" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                            <div id="uploadPlaceholder" class="text-center p-3">
+                                <i data-lucide="camera" class="w-7 h-7 text-brand-600 mx-auto mb-1"></i>
+                                <span class="text-xs font-semibold text-slate-600 block">ફોટો પસંદ કરો</span>
+                                <span class="text-[10px] text-slate-400">JPG, PNG (Max 5MB)</span>
+                            </div>
+                        </label>
+                        <input type="file" id="mobileImageInput" accept="image/*" class="hidden" onchange="previewUploadedImage(event)">
+                        <div class="text-xs text-slate-500 space-y-1 flex-1">
+                            <p class="font-semibold text-slate-700">સારા ફોટા માટે ટિપ્સ:</p>
+                            <p>• અજવાળામાં મોબાઈલની સ્ક્રીન ચાલુ રાખીને ફોટો પાડો.</p>
+                            <p>• જો ફોટો અપલોડ ન કરો તો બ્રાન્ડ મુજબ ડિફોલ્ટ ફોટો સેટ થઈ જશે.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand & Model -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">કંપની / બ્રાન્ડ (Brand) *</label>
+                        <select id="sellBrand" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="">બ્રાન્ડ પસંદ કરો...</option>
+                            <option value="Apple">Apple / iPhone</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Vivo">Vivo</option>
+                            <option value="Oppo">Oppo</option>
+                            <option value="OnePlus">OnePlus</option>
+                            <option value="Xiaomi">Xiaomi / Redmi</option>
+                            <option value="Realme">Realme</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">મોડલનું નામ (Model Name) *</label>
+                        <input type="text" id="sellModel" required placeholder="દા.ત. iPhone 13, Vivo V29 Pro" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- RAM/Storage & Age -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">RAM અને સ્ટોરેજ (RAM / Storage) *</label>
+                        <input type="text" id="sellSpecs" required placeholder="દા.ત. 8GB RAM / 128GB" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">મોબાઈલ કેટલો જૂનો છે? (Age) *</label>
+                        <select id="sellAge" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="3 મહિના જૂનો">3 મહિનાથી ઓછો (Under 3 Months)</option>
+                            <option value="6 મહિના જૂનો">3 થી 6 મહિના જૂનો</option>
+                            <option value="1 વર્ષ જૂનો" selected>6 મહિના થી 1 વર્ષ જૂનો</option>
+                            <option value="1.5 વર્ષ જૂનો">1 થી 2 વર્ષ જૂનો</option>
+                            <option value="2+ વર્ષ જૂનો">2 વર્ષથી વધુ જૂનો</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Condition & Price -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">કન્ડિશન (Condition) *</label>
+                        <select id="sellCondition" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="નવા જેવો (Like New)">નવા જેવો (Like New - No Scratch)</option>
+                            <option value="સારી કન્ડિશન (Good)">સારી કન્ડિશન (Good Condition)</option>
+                            <option value="સામાન્ય વપરાયેલ (Fair)">સામાન્ય વપરાયેલ (Minor Scratches)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">વેચાણ કિંમત ₹ (Asking Price) *</label>
+                        <input type="number" id="sellPrice" required min="500" max="250000" placeholder="દા.ત. 18500" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-brand-700 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Bill & Box Checkbox -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-3">
+                    <input type="checkbox" id="sellBillBox" checked class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500">
+                    <label for="sellBillBox" class="text-xs sm:text-sm font-semibold text-emerald-900 cursor-pointer">
+                        ઓરિજિનલ બિલ, બોક્સ અને ચાર્જર સાથે ઉપલબ્ધ છે (Bill & Box Available)
+                    </label>
+                </div>
+
+                <!-- City, Seller Name, Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">શહેર / તાલુકો (City) *</label>
+                        <select id="sellCity" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
+                            <option value="Surat">સુરત (Surat)</option>
+                            <option value="Vadodara">વડોદરા (Vadodara)</option>
+                            <option value="Rajkot">રાજકોટ (Rajkot)</option>
+                            <option value="Tharad">થરાદ (Tharad)</option>
+                            <option value="Palanpur">પાલનપુર (Palanpur)</option>
+                            <option value="Mehsana">મહેસાણા (Mehsana)</option>
+                            <option value="Bhavnagar">ભાવનગર (Bhavnagar)</option>
+                            <option value="Jamnagar">જામનગર (Jamnagar)</option>
+                            <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">તમારું નામ (Seller Name) *</label>
+                        <input type="text" id="sellName" required placeholder="દા.ત. રાજેશભાઈ પટેલ" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">મોબાઈલ / WhatsApp નંબર *</label>
+                        <input type="tel" id="sellPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Additional Description -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">વધારાની વિગત (Description)</label>
+                    <textarea id="sellDesc" rows="2" placeholder="દા.ત. બેટરી હેલ્થ 88% છે, કોઈ રિપેરિંગ કરાવેલ નથી, ફર્સ્ટ ઓનર ફોન..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" onclick="closeSellModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        રદ કરો
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 shadow-md transition">
+                        જાહેરાત પબ્લિશ કરો (Post Ad)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DETAIL & CONTACT MODAL ==================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="relative">
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div id="detailContent">
+                    <!-- Dynamic content injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // City Gujarati Display Map
+        const cityMap = {
+            "Ahmedabad": "અમદાવાદ (Ahmedabad)",
+            "Surat": "સુરત (Surat)",
+            "Vadodara": "વડોદરા (Vadodara)",
+            "Rajkot": "રાજકોટ (Rajkot)",
+            "Tharad": "થરાદ (Tharad)",
+            "Palanpur": "પાલનપુર (Palanpur)",
+            "Mehsana": "મહેસાણા (Mehsana)",
+            "Bhavnagar": "ભાવનગર (Bhavnagar)",
+            "Jamnagar": "જામનગર (Jamnagar)",
+            "Gandhinagar": "ગાંધીનગર (Gandhinagar)"
+        };
+
+        // Helper to generate realistic crisp SVG phone preview cards when no photo is uploaded
+        function generateDeviceSVG(brand, model, gradientStart, gradientEnd) {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${gradientStart}"/>
+                        <stop offset="100%" stop-color="${gradientEnd}"/>
+                    </linearGradient>
+                    <linearGradient id="screen" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="450" fill="url(#bg)"/>
+                <circle cx="500" cy="80" r="140" fill="white" fill-opacity="0.06"/>
+                <circle cx="100" cy="390" r="120" fill="white" fill-opacity="0.06"/>
+                <!-- Phone Frame -->
+                <rect x="215" y="45" width="170" height="360" rx="28" fill="#090d16" stroke="#cbd5e1" stroke-width="3"/>
+                <rect x="223" y="53" width="154" height="344" rx="22" fill="url(#screen)"/>
+                <!-- Dynamic Island / Notch -->
+                <rect x="275" y="64" width="50" height="12" rx="6" fill="#000000"/>
+                <!-- Screen Content -->
+                <text x="300" y="185" font-family="sans-serif" font-size="15" font-weight="bold" fill="#94a3b8" text-anchor="middle">${brand.toUpperCase()}</text>
+                <text x="300" y="215" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">${model.slice(0, 18)}</text>
+                <rect x="255" y="240" width="90" height="24" rx="12" fill="white" fill-opacity="0.12"/>
+                <text x="300" y="256" font-family="sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">Verified Listing</text>
+                <!-- Bottom Bar -->
+                <rect x="275" y="384" width="50" height="4" rx="2" fill="#64748b"/>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        // Pre-loaded Realistic Mobile Listings in Gujarat
+        const defaultListings = [
+            {
+                id: 101,
+                brand: "Apple",
+                model: "iPhone 13 (Midnight)",
+                specs: "4GB RAM / 128GB",
+                age: "1 વર્ષ જૂનો",
+                condition: "નવા જેવો (Like New)",
+                billBox: true,
+                price: 34500,
+                city: "Ahmedabad",
+                sellerName: "હાર્દિકભાઈ પટેલ",
+                phone: "9825011223",
+                description: "બેટરી હેલ્થ 89% છે. એક પણ સ્ક્રેચ નથી. ઓરિજિનલ બિલ, બોક્સ અને કેબલ સાથે મળશે. સેટેલાઈટ વિસ્તારમાં રૂબરૂ જોઈ શકો છો.",
+                image: generateDeviceSVG("Apple", "iPhone 13", "#312e81", "#4f46e5"),
+                postedAt: "2 કલાક પહેલા"
+            },
+            {
+                id: 102,
+                brand: "Vivo",
+                model: "Vivo V29 Pro 5G",
+                specs: "8GB RAM / 256GB",
+                age: "6 મહિના જૂનો",
+                condition: "નવા જેવો (Like New)",
+                billBox: true,
+                price: 24000,
+                city: "Tharad",
+                sellerName: "મહેશભાઈ ચૌધરી",
+                phone: "9909944556",
+                description: "કર્વ ડિસ્પ્લે અને શાનદાર કેમેરા. હજુ 6 મહિનાની કંપની વોરંટી બાકી છે. થરાદ બસ સ્ટેન્ડ પાસે રૂબરૂ મળીને ચેક કરી લેવો.",
+                image: generateDeviceSVG("Vivo", "Vivo V29 Pro 5G", "#065f46", "#059669"),
+                postedAt: "4 કલાક પહેલા"
+            },
+            {
+                id: 103,
+                brand: "Samsung",
+                model: "Samsung Galaxy S23 5G",
+                specs: "8GB RAM / 128GB",
+                age: "1 વર્ષ જૂનો",
+                condition: "સારી કન્ડિશન (Good)",
+                billBox: true,
+                price: 36000,
+                city: "Surat",
+                sellerName: "કિશનભાઈ શાહ",
+                phone: "9879512345",
+                description: "Snapdragon 8 Gen 2 પ્રોસેસર. કોઈ જ રિપેરિંગ કરાવેલ નથી. વરાછા / અડાજણ વિસ્તારમાં રૂબરૂ ડીલ થશે.",
+                image: generateDeviceSVG("Samsung", "Galaxy S23 5G", "#1e3a8a", "#2563eb"),
+                postedAt: "5 કલાક પહેલા"
+            },
+            {
+                id: 104,
+                brand: "OnePlus",
+                model: "OnePlus 11R 5G",
+                specs: "16GB RAM / 256GB",
+                age: "1 વર્ષ જૂનો",
+                condition: "નવા જેવો (Like New)",
+                billBox: true,
+                price: 23500,
+                city: "Rajkot",
+                sellerName: "ધવલભાઈ જાડેજા",
+                phone: "9426077889",
+                description: "100W સુપરવોક ચાર્જર સાથે માત્ર 25 મિનિટમાં ફુલ ચાર્જ. ગેમિંગ અને સ્પીડ માટે બેસ્ટ ફોન.",
+                image: generateDeviceSVG("OnePlus", "OnePlus 11R 5G", "#7f1d1d", "#dc2626"),
+                postedAt: "1 દિવસ પહેલા"
+            },
+            {
+                id: 105,
+                brand: "Xiaomi",
+                model: "Redmi Note 12 Pro 5G",
+                specs: "6GB RAM / 128GB",
+                age: "1.5 વર્ષ જૂનો",
+                condition: "સારી કન્ડિશન (Good)",
+                billBox: true,
+                price: 11500,
+                city: "Palanpur",
+                sellerName: "પ્રવીણભાઈ પ્રજાપતિ",
+                phone: "9727733445",
+                description: "50MP OIS કેમેરા અને AMOLED ડિસ્પ્લે. બિલ અને 67W ઓરિજિનલ ચાર્જર સાથે મળશે. પાલનપુરમાં રૂબરૂ જોવા મળશે.",
+                image: generateDeviceSVG("Xiaomi", "Redmi Note 12 Pro", "#7c2d12", "#ea580c"),
+                postedAt: "1 દિવસ પહેલા"
+            },
+            {
+                id: 106,
+                brand: "Oppo",
+                model: "Oppo Reno 10 5G",
+                specs: "8GB RAM / 256GB",
+                age: "1 વર્ષ જૂનો",
+                condition: "સારી કન્ડિશન (Good)",
+                billBox: false,
+                price: 16500,
+                city: "Vadodara",
+                sellerName: "નિલેશભાઈ પટેલ",
+                phone: "9824055667",
+                description: "સિલ્વર ગ્રે કલર. ફોન એકદમ સ્મૂધ ચાલે છે. બોક્સ ઘરે શિફ્ટિંગમાં ખોવાઈ ગયું છે, આધાર કાર્ડની કોપી અને બિલ આપવામાં આવશે.",
+                image: generateDeviceSVG("Oppo", "Oppo Reno 10 5G", "#115e59", "#0d9488"),
+                postedAt: "2 દિવસ પહેલા"
+            },
+            {
+                id: 107,
+                brand: "Realme",
+                model: "Realme Narzo 60 5G",
+                specs: "8GB RAM / 128GB",
+                age: "1 વર્ષ જૂનો",
+                condition: "નવા જેવો (Like New)",
+                billBox: true,
+                price: 9500,
+                city: "Mehsana",
+                sellerName: "ભરતભાઈ ઠાકોર",
+                phone: "9687611220",
+                description: "10,000 ની અંદર બેસ્ટ 5G ફોન. લેધર ફિનિશ બેક ડિઝાઇન. બિલ, બોક્સ અને ચાર્જર બધું જ હાજર છે.",
+                image: generateDeviceSVG("Realme", "Narzo 60 5G", "#854d0e", "#ca8a04"),
+                postedAt: "2 દિવસ પહેલા"
+            },
+            {
+                id: 108,
+                brand: "Apple",
+                model: "iPhone 14 Pro (Deep Purple)",
+                specs: "6GB RAM / 256GB",
+                age: "1.5 વર્ષ જૂનો",
+                condition: "નવા જેવો (Like New)",
+                billBox: true,
+                price: 58000,
+                city: "Gandhinagar",
+                sellerName: "મીતભાઈ દેસાઈ",
+                phone: "9898099887",
+                description: "Dynamic Island, 48MP કેમેરા. બેટરી હેલ્થ 87%. કવર અને ટેમ્પર્ડ ગ્લાસ સાથે જ વાપરેલ છે.",
+                image: generateDeviceSVG("Apple", "iPhone 14 Pro", "#4c1d95", "#7c3aed"),
+                postedAt: "3 દિવસ પહેલા"
+            }
+        ];
+
+        // State Management
+        let listings = [];
+        let uploadedBase64Image = null;
+
+        // Initialize App
+        function initApp() {
+            const saved = localStorage.getItem('gujaratOldMobileHub_listings');
+            if (saved) {
+                try {
+                    listings = JSON.parse(saved);
+                } catch (e) {
+                    listings = [...defaultListings];
+                }
+            } else {
+                listings = [...defaultListings];
+                saveListings();
+            }
+            applyFilters();
+            lucide.createIcons();
+        }
+
+        function saveListings() {
+            try {
+                localStorage.setItem('gujaratOldMobileHub_listings', JSON.stringify(listings));
+            } catch (e) {
+                console.warn("Storage limit reached, keeping in memory.");
+            }
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('gujaratOldMobileHub_listings');
+            listings = [...defaultListings];
+            saveListings();
+            resetFilters();
+            showToast("મૂળ ડેમો ડેટા ફરીથી લોડ થઈ ગયો છે!");
+        }
+
+        // Format Price in Indian Rupees
+        function formatINR(amount) {
+            return "₹" + Number(amount).toLocaleString('en-IN');
+        }
+
+        // Quick Brand Pill Click
+        function quickBrand(brand) {
+            document.getElementById('brandFilter').value = brand;
+            document.querySelectorAll('.brand-pill').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            event.target.classList.add('bg-brand-600', 'text-white');
+            applyFilters();
+        }
+
+        // Reset All Filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('brandFilter').value = 'ALL';
+            document.getElementById('cityFilter').value = 'ALL';
+            document.getElementById('priceFilter').value = 'ALL';
+            document.getElementById('sortFilter').value = 'NEWEST';
+
+            document.querySelectorAll('.brand-pill').forEach((btn, idx) => {
+                if (idx === 0) {
+                    btn.classList.add('bg-brand-600', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+            applyFilters();
+        }
+
+        // Apply Search, Filters & Sorting
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const brand = document.getElementById('brandFilter').value;
+            const city = document.getElementById('cityFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+
+            let filtered = listings.filter(item => {
+                // Search Query Match
+                const cityText = (cityMap[item.city] || item.city).toLowerCase();
+                const matchesQuery = !query ||
+                    item.model.toLowerCase().includes(query) ||
+                    item.brand.toLowerCase().includes(query) ||
+                    cityText.includes(query) ||
+                    item.specs.toLowerCase().includes(query);
+
+                // Brand Match
+                const matchesBrand = brand === 'ALL' || item.brand === brand;
+
+                // City Match
+                const matchesCity = city === 'ALL' || item.city === city;
+
+                // Price Match
+                let matchesPrice = true;
+                if (priceRange === 'UNDER_10K') matchesPrice = item.price < 10000;
+                else if (priceRange === '10K_20K') matchesPrice = item.price >= 10000 && item.price <= 20000;
+                else if (priceRange === '20K_40K') matchesPrice = item.price > 20000 && item.price <= 40000;
+                else if (priceRange === 'ABOVE_40K') matchesPrice = item.price > 40000;
+
+                return matchesQuery && matchesBrand && matchesCity && matchesPrice;
+            });
+
+            // Sorting
+            if (sortBy === 'PRICE_LOW') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'PRICE_HIGH') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                // Newest first (highest id first)
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            renderListings(filtered);
+        }
+
+        // Render Cards to Grid
+        function renderListings(items) {
+            const grid = document.getElementById('listingsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countEl = document.getElementById('listingCount');
+
+            countEl.textContent = items.length;
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(item => `
+                <div onclick="openDetailModal(${item.id})" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-48 bg-slate-100 overflow-hidden">
+                            <img src="${item.image}" alt="${item.model}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <!-- Brand Tag -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900/75 text-white backdrop-blur-sm">
+                                ${item.brand}
+                            </span>
+                            <!-- Bill & Box Badge -->
+                            ${item.billBox ? `
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-500 text-white shadow flex items-center gap-1">
+                                <i data-lucide="file-check" class="w-3 h-3"></i> Bill & Box
+                            </span>` : ''}
+                            <!-- Age Pill -->
+                            <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/90 text-slate-800 shadow-sm">
+                                🕒 ${item.age}
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4">
+                            <div class="flex items-start justify-between gap-2 mb-1">
+                                <h4 class="font-bold text-slate-900 text-base line-clamp-1 group-hover:text-brand-600 transition">
+                                    ${item.model}
+                                </h4>
+                            </div>
+
+                            <p class="text-xs font-medium text-slate-500 mb-3 flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-slate-400"></i> ${item.specs}
+                            </p>
+
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xl font-extrabold text-brand-600">${formatINR(item.price)}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+                                    ${item.condition.split(' ')[0]}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span class="flex items-center gap-1 font-semibold text-slate-700 truncate">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
+                            ${cityMap[item.city] ? cityMap[item.city].split(' ')[0] : item.city}
+                        </span>
+                        <span class="text-[11px] text-slate-400 shrink-0">${item.postedAt}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==================== SELL MODAL LOGIC ====================
+        function openSellModal() {
+            document.getElementById('sellModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSellModal() {
+            document.getElementById('sellModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function previewUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedBase64Image = e.target.result;
+                const imgPreview = document.getElementById('imagePreview');
+                const placeholder = document.getElementById('uploadPlaceholder');
+                imgPreview.src = uploadedBase64Image;
+                imgPreview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleSellSubmit(event) {
+            event.preventDefault();
+
+            const brand = document.getElementById('sellBrand').value;
+            const model = document.getElementById('sellModel').value.trim();
+            const specs = document.getElementById('sellSpecs').value.trim();
+            const age = document.getElementById('sellAge').value;
+            const condition = document.getElementById('sellCondition').value;
+            const price = parseInt(document.getElementById('sellPrice').value, 10);
+            const billBox = document.getElementById('sellBillBox').checked;
+            const city = document.getElementById('sellCity').value;
+            const sellerName = document.getElementById('sellName').value.trim();
+            const phone = document.getElementById('sellPhone').value.trim();
+            const description = document.getElementById('sellDesc').value.trim() || "સારી કન્ડિશનમાં મોબાઈલ વેચવાનો છે. રૂબરૂ મળીને ચેક કરી લેવો.";
+
+            const finalImage = uploadedBase64Image || generateDeviceSVG(brand, model, "#1e293b", "#4f46e5");
+
+            const newListing = {
+                id: Date.now(),
+                brand,
+                model,
+                specs,
+                age,
+                condition,
+                billBox,
+                price,
+                city,
+                sellerName,
+                phone,
+                description,
+                image: finalImage,
+                postedAt: "હમણાં જ (Just now)"
+            };
+
+            listings.unshift(newListing);
+            saveListings();
+
+            // Reset Form & Image
+            document.getElementById('sellForm').reset();
+            uploadedBase64Image = null;
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+
+            closeSellModal();
+            resetFilters();
+            showToast("અભિનંદન! તમારો મોબાઈલ સફળતાપૂર્વક લિસ્ટ થઈ ગયો છે.");
+        }
+
+        // ==================== DETAIL MODAL LOGIC ====================
+        function openDetailModal(id) {
+            const item = listings.find(x => x.id === id);
+            if (!item) return;
+
+            const whatsappMessage = encodeURIComponent(
+                `નમસ્તે ${item.sellerName}, મેં GujaratOldMobileHub પર તમારો *${item.model}* (${formatINR(item.price)}) જોયો છે. શું આ મોબાઈલ હજુ વેચવાનો બાકી છે?`
+            );
+            const whatsappUrl = `https://wa.me/91${item.phone}?text=${whatsappMessage}`;
+            const callUrl = `tel:+91${item.phone}`;
+
+            const detailHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Left Image -->
+                    <div class="bg-slate-900 flex items-center justify-center min-h-[280px] md:min-h-[420px] relative">
+                        <img src="${item.image}" alt="${item.model}" class="w-full h-full object-cover max-h-[450px]">
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg text-xs font-bold bg-black/70 text-white backdrop-blur-sm">
+                            ${item.brand} • ${item.postedAt}
+                        </span>
+                    </div>
+
+                    <!-- Right Details -->
+                    <div class="p-6 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
+                                    ${item.condition}
+                                </span>
+                                ${item.billBox ? `
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> ઓરિજિનલ બિલ અને બોક્સ
+                                </span>` : `
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">
+                                    બોક્સ ઉપલબ્ધ નથી
+                                </span>`}
+                            </div>
+
+                            <h2 class="text-2xl font-extrabold text-slate-900 mb-1">${item.model}</h2>
+                            <div class="text-3xl font-extrabold text-brand-600 mb-4">${formatINR(item.price)}</div>
+
+                            <!-- Specs Grid -->
+                            <div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4 text-xs">
+                                <div>
+                                    <span class="text-slate-400 block">RAM / સ્ટોરેજ</span>
+                                    <span class="font-bold text-slate-800">${item.specs}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">કેટલો જૂનો</span>
+                                    <span class="font-bold text-slate-800">${item.age}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">શહેર / સ્થળ</span>
+                                    <span class="font-bold text-slate-800">${cityMap[item.city] || item.city}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">વેચનાર</span>
+                                    <span class="font-bold text-slate-800">${item.sellerName}</span>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <h4 class="text-xs font-bold uppercase text-slate-400 mb-1">મોબાઈલની વિગત (Description)</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-slate-100">
+                                    ${item.description}
+                                </p>
+                            </div>
+
+                            <!-- Safety Alert Banner -->
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-5 flex items-start gap-2.5">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                                <p class="text-xs text-amber-900 leading-relaxed">
+                                    <strong>સુરક્ષા સૂચના:</strong> ફોન ખરીદતા પહેલા રૂબરૂ મળીને ઓરિજિનલ બિલ અને ફોન બરાબર ચેક કરો. અગાઉથી ઓનલાઈન પેમેન્ટ ન કરવું.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Contact Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition text-sm">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>WhatsApp પર વાત કરો</span>
+                            </a>
+                            <a href="${callUrl}" class="flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition text-sm">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                <span>Call (${item.phone})</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detailContent').innerHTML = detailHTML;
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Toast Notification Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSellModal();
+                closeDetailModal();
+            }
+        });
+
+        // Start Application on Window Load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
