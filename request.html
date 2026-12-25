@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>મોબાઈલ લિસ્ટિંગ રિક્વેસ્ટ | GujaratOldMobileHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen py-8 px-4">
+  <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+    <h1 class="text-2xl font-bold text-slate-900">મોબાઈલ વેચવા રિક્વેસ્ટ મોકલો</h1>
+    <p class="text-sm text-slate-600 mt-1">
+      બધી વિગત ભરીને રિક્વેસ્ટ મોકલો. અમારી ચકાસણી (Approval) બાદ જ તમારો મોબાઈલ વેબસાઈટ પર પબ્લિકને દેખાશે.
+    </p>
+
+    <form id="listingForm" class="mt-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">વેચનારનું નામ *</label>
+        <input type="text" id="sellerName" required placeholder="તમારું પૂરું નામ"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">WhatsApp નંબર *</label>
+        <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 અંકનો નંબર"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">બ્રાન્ડ *</label>
+          <input type="text" id="brand" required placeholder="દા.ત. OPPO / Samsung"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">મોડલ *</label>
+          <input type="text" id="model" required placeholder="દા.ત. F27 5G"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">RAM / Storage *</label>
+          <input type="
