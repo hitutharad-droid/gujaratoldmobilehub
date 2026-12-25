@@ -4,42 +4,179 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>મોબાઈલ લિસ્ટિંગ રિક્વેસ્ટ | GujaratOldMobileHub</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 24px 16px;
+    }
+    .box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { margin: 0 0 20px; font-size: 14px; color: #475569; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #059669;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn:hover { background: #047857; }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      color: #047857;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen py-8 px-4">
-  <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6">
-    <h1 class="text-2xl font-bold text-slate-900">મોબાઈલ વેચવા રિક્વેસ્ટ મોકલો</h1>
-    <p class="text-sm text-slate-600 mt-1">
+<body>
+  <div class="box">
+    <h1>મોબાઈલ વેચવા રિક્વેસ્ટ મોકલો</h1>
+    <p class="sub">
       બધી વિગત ભરીને રિક્વેસ્ટ મોકલો. અમારી ચકાસણી (Approval) બાદ જ તમારો મોબાઈલ વેબસાઈટ પર પબ્લિકને દેખાશે.
     </p>
 
-    <form id="listingForm" class="mt-6 space-y-4">
-      <div>
-        <label class="block text-sm font-medium mb-1">વેચનારનું નામ *</label>
-        <input type="text" id="sellerName" required placeholder="તમારું પૂરું નામ"
-          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+    <form id="listingForm">
+      <div class="field">
+        <label for="sellerName">વેચનારનું નામ *</label>
+        <input type="text" id="sellerName" required placeholder="તમારું પૂરું નામ" />
       </div>
 
-      <div>
-        <label class="block text-sm font-medium mb-1">WhatsApp નંબર *</label>
-        <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 અંકનો નંબર"
-          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <div class="field">
+        <label for="phone">WhatsApp નંબર *</label>
+        <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 અંકનો નંબર" />
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium mb-1">બ્રાન્ડ *</label>
-          <input type="text" id="brand" required placeholder="દા.ત. OPPO / Samsung"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <div class="row">
+        <div class="field">
+          <label for="brand">બ્રાન્ડ *</label>
+          <input type="text" id="brand" required placeholder="દા.ત. OPPO / Samsung" />
         </div>
-        <div>
-          <label class="block text-sm font-medium mb-1">મોડલ *</label>
-          <input type="text" id="model" required placeholder="દા.ત. F27 5G"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div class="field">
+          <label for="model">મોડલ *</label>
+          <input type="text" id="model" required placeholder="દા.ત. F27 5G" />
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium mb-1">RAM / Storage *</label>
-          <input type="
+      <div class="row">
+        <div class="field">
+          <label for="specs">RAM / Storage *</label>
+          <input type="text" id="specs" required placeholder="દા.ત. 8GB / 128GB" />
+        </div>
+        <div class="field">
+          <label for="price">કિંમત (₹) *</label>
+          <input type="number" id="price" required min="500" placeholder="દા.ત. 15000" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="city">શહેર / વિસ્તાર *</label>
+          <input type="text" id="city" required placeholder="દા.ત. Tharad" />
+        </div>
+        <div class="field">
+          <label for="billBox">બિલ અને બોક્સ છે? *</label>
+          <select id="billBox" required>
+            <option value="">પસંદ કરો</option>
+            <option value="હા">હા (Bill & Box બંને છે)</option>
+            <option value="ના">ના</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">વર્ણન (કન્ડિશન / બેટરી હેલ્થ / કેટલો જૂનો)</label>
+        <textarea id="description" rows="3" placeholder="મોબાઈલની સ્થિતિ વિશે લખો..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="photos">મોબાઈલ અને બિલના ફોટા (મહત્તમ 10) *</label>
+        <input type="file" id="photos" accept="image/*" multiple required />
+        <div id="photoStatus" class="hint">0 / 10 ફોટા પસંદ થયા છે.</div>
+      </div>
+
+      <button type="submit" class="btn">રિક્વેસ્ટ મોકલો (WhatsApp)</button>
+    </form>
+
+    <a href="./index.html" class="back">← મુખ્ય પેજ પર પાછા જાઓ</a>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById("photos");
+    const photoStatus = document.getElementById("photoStatus");
+
+    photoInput.addEventListener("change", () => {
+      const count = photoInput.files.length;
+      if (count > 10) {
+        alert("તમે મહત્તમ 10 ફોટા જ પસંદ કરી શકો છો.");
+        photoInput.value = "";
+        photoStatus.textContent = "0 / 10 ફોટા પસંદ થયા છે.";
+        return;
+      }
+      photoStatus.textContent = count + " / 10 ફોટા પસંદ થયા છે.";
+    });
+
+    document.getElementById("listingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const count = photoInput.files.length;
+      if (count === 0 || count > 10) {
+        alert("મહેરબાની કરીને 1 થી 10 ફોટા પસંદ કરો.");
+        return;
+      }
+
+      const msg =
+        "નમસ્તે, મારે GujaratOldMobileHub પર મોબાઈલ લિસ્ટ કરાવવો છે:\n\n" +
+        "• નામ: " + document.getElementById("sellerName").value.trim() + "\n" +
+        "• WhatsApp: " + document.getElementById("phone").value.trim() + "\n" +
+        "• મોબાઈલ: " + document.getElementById("brand").value.trim() + " " + document.getElementById("model").value.trim() + "\n" +
+        "• Specs: " + document.getElementById("specs").value.trim() + "\n" +
+        "• કિંમત: ₹" + document.getElementById("price").value.trim() + "\n" +
+        "• શહેર: " + document.getElementById("city").value.trim() + "\n" +
+        "• બિલ/બોક્સ: " + document.getElementById("billBox").value + "\n" +
+        "• વર્ણન: " + (document.getElementById("description").value.trim() || "-") + "\n" +
+        "• પસંદ કરેલા ફોટા: " + count + " (હું હવે આ ચેટમાં ફોટા મોકલું છું)";
+
+      const url = "https://wa.me/919601977855?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
