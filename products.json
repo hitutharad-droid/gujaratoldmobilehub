@@ -1,0 +1,8 @@
+[
+  { "id": "m1", "category": "used-mobile", "categoryLabel": "જૂના મોબાઈલ", "title": "Oppo F27 5G (Used)", "price": "₹16,500", "quality": "Bill & Box", "delivery": "થરાદ રૂબરૂ", "image": "./Oppo-F27-5G-Amber-Orange-2.png" },
+  { "id": "m2", "category": "new-mobile", "categoryLabel": "નવા મોબાઈલ", "title": "5G Smartphone (Sealed)", "price": "₹14,999", "quality": "Brand Warranty", "delivery": "થરાદ રૂબરૂ", "image": "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+  { "id": "e1", "category": "earphone", "categoryLabel": "ઈયરફોન", "title": "Type-C Earphones", "price": "₹299", "quality": "Tested", "delivery": "થરાદ રૂબરૂ", "image": "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+  { "id": "g1", "category": "glass", "categoryLabel": "ટફન ગ્લાસ", "title": "9H Toughened Glass", "price": "₹99", "quality": "All Models", "delivery": "થરાદ રૂબરૂ", "image": "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+  { "id": "c1", "category": "combo", "categoryLabel": "કોમ્બો", "title": "Display Combo", "price": "₹1,450", "quality": "ફિટિંગ ચાર્જ અલગ", "delivery": "થરાદ રૂબરૂ", "image": "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+  { "id": "ch1", "category": "charger", "categoryLabel": "ચાર્જર / કવર", "title": "Fast Charger & Cover", "price": "₹399", "quality": "Stock Available", "delivery": "થરાદ રૂબરૂ", "image": "./Gemini_Generated_Image_b49f38ef93a6de2d.png" }
+]
