@@ -3,186 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>મોબાઈલ લિસ્ટિંગ રિક્વેસ્ટ | GujaratOldMobileHub</title>
+  <title>આઈટમ લિસ્ટ કરાવો | Vav Tharad Mobile Hub</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./Gemini_Generated_Image_b49f38ef93a6de2d.png" />
+  <link rel="apple-touch-icon" href="./Gemini_Generated_Image_b49f38ef93a6de2d.png" />
   <meta name="theme-color" content="#059669" />
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
-    }
-  </script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 24px 16px;
-    }
-    .box {
-      max-width: 620px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-    }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    .sub { margin: 0 0 20px; font-size: 14px; color: #475569; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 15px;
-      background: #fff;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .row { grid-template-columns: 1fr; }
-    }
-    .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 999px;
-      background: #059669;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .btn:hover { background: #047857; }
-    .back {
-      display: block;
-      text-align: center;
-      margin-top: 14px;
-      color: #047857;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>body { font-family: "Noto Sans Gujarati", "Inter", sans-serif; }</style>
 </head>
-<body>
-  <div class="box">
-    <h1>મોબાઈલ વેચવા રિક્વેસ્ટ મોકલો</h1>
-    <p class="sub">
-      બધી વિગત ભરીને રિક્વેસ્ટ મોકલો. અમારી ચકાસણી (Approval) બાદ જ તમારો મોબાઈલ વેબસાઈટ પર પબ્લિકને દેખાશે.
-    </p>
-
-    <form id="listingForm">
-      <div class="field">
-        <label for="sellerName">વેચનારનું નામ *</label>
-        <input type="text" id="sellerName" required placeholder="તમારું પૂરું નામ" />
-      </div>
-
-      <div class="field">
-        <label for="phone">WhatsApp નંબર *</label>
-        <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10 અંકનો નંબર" />
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="brand">બ્રાન્ડ *</label>
-          <input type="text" id="brand" required placeholder="દા.ત. OPPO / Samsung" />
-        </div>
-        <div class="field">
-          <label for="model">મોડલ *</label>
-          <input type="text" id="model" required placeholder="દા.ત. F27 5G" />
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-emerald-700 text-white sticky top-0 z-20 shadow">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="./Gemini_Generated_Image_b49f38ef93a6de2d.png" alt="VT Logo" class="w-11 h-11 rounded-xl bg-white p-0.5 object-cover" onerror="this.style.display='none'" />
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Vav Tharad Mobile Hub</h1>
+          <p class="text-xs text-emerald-100">જૂના મોબાઈલ, નવા મોબાઈલ અને એસેસરીઝ રિક્વેસ્ટ</p>
         </div>
       </div>
+      <a href="./index.html" class="bg-white/15 hover:bg-white/25 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25">← હોમ પેજ</a>
+    </div>
+  </header>
 
-      <div class="row">
-        <div class="field">
-          <label for="specs">RAM / Storage *</label>
-          <input type="text" id="specs" required placeholder="દા.ત. 8GB / 128GB" />
-        </div>
-        <div class="field">
-          <label for="price">કિંમત (₹) *</label>
-          <input type="number" id="price" required min="500" placeholder="દા.ત. 15000" />
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="city">શહેર / વિસ્તાર *</label>
-          <input type="text" id="city" required placeholder="દા.ત. Tharad" />
-        </div>
-        <div class="field">
-          <label for="billBox">બિલ અને બોક્સ છે? *</label>
-          <select id="billBox" required>
-            <option value="">પસંદ કરો</option>
-            <option value="હા">હા (Bill & Box બંને છે)</option>
-            <option value="ના">ના</option>
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-1">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">મોબાઈલ કે એસેસરીઝ લિસ્ટ કરાવો</h2>
+      <p class="text-sm text-slate-600 mb-5">વિગતો ભરીને સીધો <strong>9601977855</strong> પર WhatsApp મેસેજ મોકલો.</p>
+      <form id="requestForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <select id="category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+            <option value="જૂના મોબાઈલ">જૂના મોબાઈલ</option>
+            <option value="નવા મોબાઈલ">નવા મોબાઈલ</option>
+            <option value="ઈયરફોન">ઈયરફોન</option>
+            <option value="ટફન ગ્લાસ">ટફન ગ્લાસ</option>
+            <option value="કોમ્બો">કોમ્બો</option>
+            <option value="ચાર્જર / કવર">ચાર્જર / કવર</option>
+          </select>
+          <select id="reqType" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+            <option value="વેચાણ / સ્ટોક લિસ્ટ કરાવવું છે">વેચાણ / સ્ટોક લિસ્ટ કરાવવું છે</option>
+            <option value="ખરીદી / ભાવ પૂછપરછ">ખરીદી / ભાવ પૂછપરછ</option>
           </select>
         </div>
-      </div>
-
-      <div class="field">
-        <label for="description">વર્ણન (કન્ડિશન / બેટરી હેલ્થ / કેટલો જૂનો)</label>
-        <textarea id="description" rows="3" placeholder="મોબાઈલની સ્થિતિ વિશે લખો..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="photos">મોબાઈલ અને બિલના ફોટા (મહત્તમ 10) *</label>
-        <input type="file" id="photos" accept="image/*" multiple required />
-        <div id="photoStatus" class="hint">0 / 10 ફોટા પસંદ થયા છે.</div>
-      </div>
-
-      <button type="submit" class="btn">રિક્વેસ્ટ મોકલો (WhatsApp)</button>
-    </form>
-
-    <a href="./index.html" class="back">← મુખ્ય પેજ પર પાછા જાઓ</a>
-  </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="itemName" type="text" required placeholder="મોડેલ / આઈટમનું નામ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="price" type="text" required placeholder="અંદાજિત ભાવ (₹)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <input id="quality" type="text" placeholder="ક્વોલિટી / કન્ડિશન" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="qty" type="text" placeholder="સ્ટોક / નંગ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="area" type="text" required value="થરાદ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="sellerName" type="text" required placeholder="નામ / દુકાનનું નામ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="phone" type="tel" required pattern="[0-9]{10}" placeholder="10 અંકનો WhatsApp નંબર" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <input id="photoInput" type="file" accept="image/*" class="w-full text-sm text-slate-600" />
+          <img id="photoPreview" alt="Preview" class="hidden w-20 h-20 object-cover rounded-xl border border-slate-200" />
+        </div>
+        <textarea id="notes" rows="3" placeholder="વધારાની નોંધ (વોરંટી, ફિટિંગ ચાર્જ, ડિલિવરી)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl">WhatsApp (9601977855) પર મોકલો</button>
+          <button type="button" id="copyBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 px-4 rounded-xl">મેસેજ કોપી કરો</button>
+        </div>
+        <p id="statusMsg" class="text-sm text-emerald-700 font-medium hidden"></p>
+      </form>
+    </div>
+  </main>
 
   <script>
-    const photoInput = document.getElementById("photos");
-    const photoStatus = document.getElementById("photoStatus");
+    const ADMIN_WA = "919601977855";
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const statusMsg = document.getElementById("statusMsg");
 
     photoInput.addEventListener("change", () => {
-      const count = photoInput.files.length;
-      if (count > 10) {
-        alert("તમે મહત્તમ 10 ફોટા જ પસંદ કરી શકો છો.");
-        photoInput.value = "";
-        photoStatus.textContent = "0 / 10 ફોટા પસંદ થયા છે.";
-        return;
-      }
-      photoStatus.textContent = count + " / 10 ફોટા પસંદ થયા છે.";
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return photoPreview.classList.add("hidden");
+      const reader = new FileReader();
+      reader.onload = () => { photoPreview.src = reader.result; photoPreview.classList.remove("hidden"); };
+      reader.readAsDataURL(file);
     });
 
-    document.getElementById("listingForm").addEventListener("submit", (e) => {
+    function buildMessage() {
+      const photoName = (photoInput.files && photoInput.files[0]) ? photoInput.files[0].name : "WhatsApp માં જોડીશ";
+      return [
+        "*Vav Tharad Mobile Hub - નવી રિક્વેસ્ટ*",
+        `• પ્રકાર: ${document.getElementById("reqType").value}`,
+        `• કેટેગરી: ${document.getElementById("category").value}`,
+        `• આઈટમ: ${document.getElementById("itemName").value.trim()}`,
+        `• ભાવ: ${document.getElementById("price").value.trim()}`,
+        `• ક્વોલિટી: ${document.getElementById("quality").value.trim() || "—"}`,
+        `• સ્ટોક: ${document.getElementById("qty").value.trim() || "—"}`,
+        `• વિસ્તાર: ${document.getElementById("area").value.trim()}`,
+        `• નામ: ${document.getElementById("sellerName").value.trim()}`,
+        `• નંબર: ${document.getElementById("phone").value.trim()}`,
+        `• ફોટો: ${photoName}`,
+        `• નોંધ: ${document.getElementById("notes").value.trim() || "—"}`
+      ].join("\n");
+    }
+
+    document.getElementById("requestForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const count = photoInput.files.length;
-      if (count === 0 || count > 10) {
-        alert("મહેરબાની કરીને 1 થી 10 ફોટા પસંદ કરો.");
-        return;
-      }
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(buildMessage())}`, "_blank", "noopener,noreferrer");
+      statusMsg.textContent = "WhatsApp ખૂલી ગયું છે.";
+      statusMsg.classList.remove("hidden");
+    });
 
-      const msg =
-        "નમસ્તે, મારે GujaratOldMobileHub પર મોબાઈલ લિસ્ટ કરાવવો છે:\n\n" +
-        "• નામ: " + document.getElementById("sellerName").value.trim() + "\n" +
-        "• WhatsApp: " + document.getElementById("phone").value.trim() + "\n" +
-        "• મોબાઈલ: " + document.getElementById("brand").value.trim() + " " + document.getElementById("model").value.trim() + "\n" +
-        "• Specs: " + document.getElementById("specs").value.trim() + "\n" +
-        "• કિંમત: ₹" + document.getElementById("price").value.trim() + "\n" +
-        "• શહેર: " + document.getElementById("city").value.trim() + "\n" +
-        "• બિલ/બોક્સ: " + document.getElementById("billBox").value + "\n" +
-        "• વર્ણન: " + (document.getElementById("description").value.trim() || "-") + "\n" +
-        "• પસંદ કરેલા ફોટા: " + count + " (હું હવે આ ચેટમાં ફોટા મોકલું છું)";
-
-      const url = "https://wa.me/919601977855?text=" + encodeURIComponent(msg);
-      window.open(url, "_blank");
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(buildMessage()); statusMsg.textContent = "મેસેજ કોપી થઈ ગયો."; }
+      catch (_) { statusMsg.textContent = "કોપી થઈ શક્યું નથી."; }
+      statusMsg.classList.remove("hidden");
     });
   </script>
 </body>
