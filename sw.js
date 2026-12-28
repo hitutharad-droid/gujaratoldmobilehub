@@ -1,10 +1,10 @@
-const CACHE_NAME = "vt-mobile-hub-v1";
+const CACHE_NAME = "vt-mobile-hub-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./request.html",
   "./manifest.json",
-  "./Gemini_Generated_Image_b49f38ef9.png"
+  "./Gemini_Generated_Image_b49f38ef93a6de2d.png"
 ];
 
 self.addEventListener("install", (event) => {
