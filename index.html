@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>આઈટમ લિસ્ટ કરાવો - Vav Tharad Mobile Hub</title>
+  <title>Vav Tharad Mobile Hub - મોબાઈલ અને એસેસરીઝ</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./Gemini_Generated_Image_b49f38ef9.png" />
+  <link rel="icon" href="./Gemini_Generated_Image_b49f38ef93a6de2d.png" />
+  <link rel="apple-touch-icon" href="./Gemini_Generated_Image_b49f38ef93a6de2d.png" />
   <meta name="theme-color" content="#059669" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,137 +23,138 @@
     body { font-family: "Noto Sans Gujarati", "Inter", sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen">
-  <header class="bg-emerald-700 text-white shadow">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-emerald-700 text-white sticky top-0 z-20 shadow">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <img src="./Gemini_Generated_Image_b49f38ef9.png" alt="VT Logo" class="w-10 h-10 rounded-xl bg-white p-0.5 object-cover" />
+        <img src="./Gemini_Generated_Image_b49f38ef93a6de2d.png" alt="VT Logo" class="w-11 h-11 rounded-xl bg-white p-0.5 object-cover" onerror="this.style.display='none'" />
         <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight">Vav Tharad Mobile Hub</h1>
-          <p class="text-xs text-emerald-100">નવી રિક્વેસ્ટ / લિસ્ટિંગ ફોર્મ</p>
+          <h1 class="text-lg sm:text-xl font-bold leading-tight">Vav Tharad Mobile Hub</h1>
+          <p class="text-xs text-emerald-100">વાવ-થરાદ • જૂના/નવા મોબાઈલ અને એસેસરીઝ</p>
         </div>
       </div>
-      <a href="./index.html" class="bg-white/15 hover:bg-white/25 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25">
-        ← હોમ પેજ
-      </a>
+
+      <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
+        <button type="button" onclick="selectCategory('used-mobile')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25">જૂના મોબાઈલ</button>
+        <button type="button" onclick="selectCategory('new-mobile')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25">નવા મોબાઈલ</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="./request.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm px-3.5 py-2 rounded-lg transition">
+          + આઈટમ લિસ્ટ કરાવો
+        </a>
+        <a href="https://wa.me/919601977855" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25">
+          WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-      <h2 class="text-xl font-bold text-slate-900 mb-1">મોબાઈલ કે એસેસરીઝ લિસ્ટ કરાવો</h2>
-      <p class="text-sm text-slate-600 mb-5">વિગતો ભરીને WhatsApp પર મોકલો — મંજૂરી બાદ <strong>9601977855</strong> પરથી કન્ફર્મેશન મળશે.</p>
-
-      <form id="requestForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">કેટેગરી *</label>
-            <select id="category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <option value="જૂના મોબાઈલ">જૂના મોબાઈલ</option>
-              <option value="નવા મોબાઈલ">નવા મોબાઈલ</option>
-              <option value="ઈયરફોન">ઈયરફોન</option>
-              <option value="ટફન ગ્લાસ">ટફન ગ્લાસ</option>
-              <option value="કોમ્બો">કોમ્બો (Display)</option>
-              <option value="ચાર્જર / કવર">ચાર્જર / કવર / કેબલ</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">વિનંતીનો પ્રકાર *</label>
-            <select id="reqType" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <option value="વેચાણ / સ્ટોક લિસ્ટ કરાવવું છે">વેચાણ / સ્ટોક લિસ્ટ કરાવવું છે</option>
-              <option value="ખરીદી / પૂછપરછ કરવી છે">ખરીદી / પૂછપરછ કરવી છે</option>
-              <option value="Featured Listing / Sponsor">Featured Listing / Sponsor</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">મોડેલ / આઈટમનું નામ *</label>
-            <input id="itemName" type="text" required placeholder="દા.ત. Oppo F27 5G / 9H Glass / Type-C Earphone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">અંદાજિત ભાવ (₹) *</label>
-            <input id="price" type="text" required placeholder="દા.ત. ₹16,500 અથવા ₹99" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">ક્વોલિટી / કન્ડિશન</label>
-            <input id="quality" type="text" placeholder="Bill & Box / OEM / 9H" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">સ્ટોક / નંગ</label>
-            <input id="qty" type="text" placeholder="દા.ત. 1 / 10 pcs" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">ગામ / વિસ્તાર *</label>
-            <input id="area" type="text" required value="થરાદ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">તમારું નામ *</label>
-            <input id="sellerName" type="text" required placeholder="નામ અથવા દુકાનનું નામ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1">મોબાઈલ / WhatsApp નંબર *</label>
-            <input id="phone" type="tel" required placeholder="10 અંકનો નંબર" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">વધારાની નોંધ (ફિટિંગ ચાર્જ, વોરંટી, ડિલિવરી)</label>
-          <textarea id="notes" rows="3" placeholder="દા.ત. કોમ્બોમાં ફિટિંગ ચાર્જ અલગ રહેશે, રૂબરૂ ચકાસીને લેવું." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
-        </div>
-
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
-          WhatsApp (9601977855) પર રિક્વેસ્ટ મોકલો
-        </button>
-      </form>
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-6">
+      <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center mb-4">
+        <input id="searchInput" type="text" placeholder="મોડેલ, ઈયરફોન, ટફન ગ્લાસ કે કોમ્બો શોધો..." class="w-full sm:max-w-md px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
+        <p id="countText" class="text-sm text-slate-600 font-medium"></p>
+      </div>
+      <div id="categoryTabs" class="flex flex-wrap gap-2">
+        <button data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white">બધા</button>
+        <button data-cat="used-mobile" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">જૂના મોબાઈલ</button>
+        <button data-cat="new-mobile" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">નવા મોબાઈલ</button>
+        <button data-cat="earphone" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">ઈયરફોન</button>
+        <button data-cat="glass" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">ટફન ગ્લાસ</button>
+        <button data-cat="combo" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">કોમ્બો</button>
+        <button data-cat="charger" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">ચાર્જર / કવર</button>
+      </div>
     </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </main>
 
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-center text-sm text-slate-600">
+      <strong>Vav Tharad Mobile Hub</strong> • ઈન્ક્વાયરી: <strong>9601977855</strong> • કોમ્બો/ગ્લાસમાં ફિટિંગ અને ક્વોલિટી રૂબરૂ ચકાસીને લો.
+    </div>
+  </footer>
+
   <script>
-    const ADMIN_WA = "919601977855";
+    const WHATSAPP_NUMBER = "919601977855";
+    const DEFAULT_PRODUCTS = [
+      { id: "m1", category: "used-mobile", categoryLabel: "જૂના મોબાઈલ", title: "Oppo F27 5G (Used)", price: "₹16,500", quality: "Bill & Box, Good Condition", delivery: "થરાદ રૂબરૂ", image: "./Oppo-F27-5G-Amber-Orange-2.png" },
+      { id: "m2", category: "new-mobile", categoryLabel: "નવા મોબાઈલ", title: "5G Smartphone (Sealed)", price: "₹14,999", quality: "Brand Warranty", delivery: "થરાદ રૂબરૂ", image: "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+      { id: "e1", category: "earphone", categoryLabel: "ઈયરફોન", title: "Wired / Type-C Earphones", price: "₹299", quality: "Tested Bass", delivery: "થરાદ રૂબરૂ / પાર્સલ", image: "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+      { id: "g1", category: "glass", categoryLabel: "ટફન ગ્લાસ", title: "9H Toughened Glass", price: "₹99", quality: "All Models", delivery: "થરાદ રૂબરૂ", image: "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+      { id: "c1", category: "combo", categoryLabel: "કોમ્બો", title: "Display Combo", price: "₹1,450", quality: "ફિટિંગ ચાર્જ અલગ", delivery: "થરાદ રૂબરૂ", image: "./Gemini_Generated_Image_b49f38ef93a6de2d.png" },
+      { id: "ch1", category: "charger", categoryLabel: "ચાર્જર / કવર", title: "Fast Charger & Cover", price: "₹399", quality: "Stock Available", delivery: "થરાદ રૂબરૂ / પાર્સલ", image: "./Gemini_Generated_Image_b49f38ef93a6de2d.png" }
+    ];
 
-    document.getElementById("requestForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const category = document.getElementById("category").value;
-      const reqType = document.getElementById("reqType").value;
-      const itemName = document.getElementById("itemName").value.trim();
-      const price = document.getElementById("price").value.trim();
-      const quality = document.getElementById("quality").value.trim() || "—";
-      const qty = document.getElementById("qty").value.trim() || "—";
-      const area = document.getElementById("area").value.trim();
-      const sellerName = document.getElementById("sellerName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const notes = document.getElementById("notes").value.trim() || "—";
+    let products = [...DEFAULT_PRODUCTS];
+    let activeCategory = new URLSearchParams(location.search).get("cat") || "all";
+    let searchQuery = "";
 
-      const message = [
-        "*Vav Tharad Mobile Hub - નવી રિક્વેસ્ટ*",
-        `• પ્રકાર: ${reqType}`,
-        `• કેટેગરી: ${category}`,
-        `• આઈટમ/મોડેલ: ${itemName}`,
-        `• ભાવ: ${price}`,
-        `• ક્વોલિટી: ${quality}`,
-        `• સ્ટોક/નંગ: ${qty}`,
-        `• વિસ્તાર: ${area}`,
-        `• નામ/દુકાન: ${sellerName}`,
-        `• સંપર્ક: ${phone}`,
-        `• નોંધ: ${notes}`
-      ].join("\n");
+    function buildWaLink(item) {
+      const msg = `નમસ્તે Vav Tharad Mobile Hub,\n• કેટેગરી: ${item.categoryLabel}\n• નામ: ${item.title}\n• ભાવ: ${item.price}\n• ક્વોલિટી: ${item.quality}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
 
-      const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach((b) => {
+        const active = b.dataset.cat === cat;
+        b.className = active
+          ? "cat-btn active px-3.5 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white"
+          : "cat-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const countText = document.getElementById("countText");
+      const filtered = products.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || item.title.toLowerCase().includes(q) || item.categoryLabel.toLowerCase().includes(q) || item.quality.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      countText.textContent = `કુલ આઈટમ: ${filtered.length}`;
+      grid.innerHTML = filtered.length ? filtered.map((item) => `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="h-48 bg-slate-100 flex items-center justify-center p-3">
+            <img src="${item.image}" alt="${item.title}" class="max-h-full max-w-full object-contain rounded-lg" onerror="this.src='./Gemini_Generated_Image_b49f38ef93a6de2d.png'" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">${item.categoryLabel}</span>
+              <h2 class="font-bold text-base text-slate-900">${item.title}</h2>
+              <p class="text-sm text-slate-600 mt-1">${item.quality}</p>
+              <p class="text-xs text-slate-500 mt-1">ડિલિવરી: ${item.delivery}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <span class="text-lg font-bold text-emerald-700">${item.price}</span>
+              <a href="${buildWaLink(item)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-xl transition">WhatsApp પૂછપરછ</a>
+            </div>
+          </div>
+        </article>
+      `).join("") : `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-600">આ કેટેગરીમાં હાલ કોઈ આઈટમ નથી.</div>`;
+    }
+
+    async function loadProductsJson() {
+      try {
+        const res = await fetch("./products.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          products = data;
+          renderProducts();
+        }
+      } catch (_) {}
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => btn.addEventListener("click", () => selectCategory(btn.dataset.cat)));
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderProducts(); });
+
+    selectCategory(activeCategory);
+    loadProductsJson();
   </script>
 </body>
 </html>
