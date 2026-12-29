@@ -1,13 +1,15 @@
 [
   {
-    "id": "m1",
+    "id": "2201",
     "category": "used-mobile",
     "categoryLabel": "જૂના મોબાઈલ",
-    "title": "Oppo F27 5G (Used)",
-    "price": "₹14,500",
-    "condition": "Used - Mint",
-    "dealer": "Dealer-TH-01",
+    "title": "Vivo V27 5G",
+    "price": "₹7,500",
+    "condition": "Used",
+    "delivery": "થરાદ રૂબરૂ",
+    "dealer": "DIP MOBILE",
     "location": "Tharad",
+    "image": "./Oppo-F27-5G-Amber-Orange-2.png",
     "images": ["Oppo-F27-5G-Amber-Orange-2.png"]
   },
   {
