@@ -117,7 +117,13 @@
       });
       renderProducts();
     }
-
+function switchCardImg(id, idx) {
+  const img = document.getElementById("card-img-" + id);
+  const imgs = JSON.parse(decodeURIComponent(img.dataset.imgs));
+  const nextIdx = (idx + imgs.length) % imgs.length;
+  img.src = "./" + imgs[nextIdx].replace(/^\.\//, "");
+  img.dataset.idx = nextIdx;
+}
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       const countText = document.getElementById("countText");
@@ -130,9 +136,22 @@
       countText.textContent = `કુલ આઈટમ: ${filtered.length}`;
       grid.innerHTML = filtered.length ? filtered.map((item) => `
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-          <div class="h-48 bg-slate-100 flex items-center justify-center p-3">
-            <img src="${item.image}" alt="${item.title}" class="max-h-full max-w-full object-contain rounded-lg" onerror="this.src='./Gemini_Generated_Image_b49f38ef93a6de2d.png'" />
-          </div>
+        <div class="relative h-48 bg-slate-100 flex items-center justify-center p-3">
+  <img
+    id="card-img-${item.id}"
+    src="./${(item.images && item.images[0]) || (item.image || 'Oppo-F27-5G-Amber-Orange-2.png').replace(/^\.\//, '')}"
+    data-imgs="${encodeURIComponent(JSON.stringify(item.images && item.images.length ? item.images : [item.image || 'Oppo-F27-5G-Amber-Orange-2.png']))}"
+    data-idx="0"
+    alt="${item.title}"
+    class="max-h-full max-w-full object-contain rounded"
+  />
+  ${(item.images && item.images.length > 1) ? `
+    <button type="button" onclick="switchCardImg('${item.id}', Number(document.getElementById('card-img-${item.id}').dataset.idx) - 1)"
+      class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 px-2 py-1 rounded shadow text-xs font-bold">◀</button>
+    <button type="button" onclick="switchCardImg('${item.id}', Number(document.getElementById('card-img-${item.id}').dataset.idx) + 1)"
+      class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 px-2 py-1 rounded shadow text-xs font-bold">▶</button>
+  ` : ""}
+</div>
           <div class="p-4 flex-1 flex flex-col justify-between gap-4">
             <div>
               <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">${item.categoryLabel}</span>
