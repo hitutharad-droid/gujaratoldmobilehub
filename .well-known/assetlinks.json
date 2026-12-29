@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.hitutharad_droid.twa",
+        "sha256_cert_fingerprints": ["F4:F1:38:EE:EF:52:65:29:6B:16:62:F3:39:97:E9:70:64:1C:7D:8D:CA:A1:6E:E0:A1:97:78:A5:C2:8F:5B:94"]
+      }
+    }]
