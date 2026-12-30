@@ -173,14 +173,14 @@ function switchCardImg(id, idx) {
 
     async function loadProductsJson() {
       try {
-        fetch("./products.json?v=" + Date.now(), { cache: "no-store" }
+    const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
           products = data;
           renderProducts();
         }
-      } catch (_) {}
+  } catch (err) { console.error("JSON load error:", err); }
     }
 
     document.querySelectorAll(".cat-btn").forEach((btn) => btn.addEventListener("click", () => selectCategory(btn.dataset.cat)));
