@@ -103,9 +103,11 @@
     let searchQuery = "";
 
     function buildWaLink(item) {
-      const msg = `નમસ્તે Vav Tharad Mobile Hub,\n• કેટેગરી: ${item.categoryLabel}\n• નામ: ${item.title}\n• ભાવ: ${item.price}\n• ક્વોલિટી: ${item.quality}`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
+  const digits = String((item && item.phone) || "").replace(/\D/g, "");
+  const phone = digits.length === 10 ? "91" + digits : (digits || WHATSAPP_NUMBER);
+  const msg = `નમસ્તે Vav Tharad Mobile Hub,\n• કેટેગરી: ${item.categoryLabel}\n• નામ: ${item.title}\n• ડીલર: ${item.dealer || ""}\n• ID: ${item.id || ""}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+}
 
     function selectCategory(cat) {
       activeCategory = cat;
