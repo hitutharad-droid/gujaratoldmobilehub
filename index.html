@@ -173,7 +173,7 @@ function switchCardImg(id, idx) {
 
     async function loadProductsJson() {
       try {
-        const res = await fetch("./products.json", { cache: "no-store" });
+        fetch("./products.json?v=" + Date.now(), { cache: "no-store" }
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
