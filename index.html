@@ -190,6 +190,30 @@ function switchCardImg(id, idx) {
 
     selectCategory(activeCategory);
     loadProductsJson();
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwczeQDvesKfYSbrGT5IBjxbPM-5b3StxDPuVbG2mNfgtMmnTabTPQ7SYvbO6L1DLmm/exec';
+
+function trackAndOpenWhatsApp(item) {
+  const text = encodeURIComponent(
+    `નમસ્તે, મેં Vav Tharad Mobile Hub પર આ ફોન જોયો છે: ${item.name} (₹${item.price}) | કોડ: ${item.id}. શું આ ઉપલબ્ધ છે?`
+  );
+  const waUrl = `https://wa.me/${item.phone}?text=${text}`;
+
+  if (SHEET_URL && !SHEET_URL.includes('YOUR_APPS_SCRIPT')) {
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: item.id,
+        name: item.name,
+        dealer: item.dealer,
+        phone: item.phone
+      })
+    }).catch(() => {});
+  }
+
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
   </script>
 </body>
 </html>
