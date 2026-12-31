@@ -220,7 +220,7 @@ function trackAndOpenWhatsApp(item) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         id: item.id,
-        name: item.name,
+       name: itemName,
         dealer: item.dealer,
         phone: item.phone
       })
