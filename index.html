@@ -166,7 +166,10 @@ function switchCardImg(id, idx) {
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-slate-100">
               <span class="text-lg font-bold text-emerald-700">${item.price}</span>
-              <a href="${buildWaLink(item)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3.5 py-2 rounded-xl transition">WhatsApp પૂછપરછ</a>
+       ${item.sold
+  ? `<button type="button" disabled class="bg-red-100 text-red-700 text-xs font-bold px-3 py-2 rounded-lg cursor-not-allowed">SOLD OUT</button>`
+  : `<button type="button" onclick="trackAndOpenWhatsApp(products.find(p => p.id === '${item.id}'))" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">WhatsApp</button>`
+}
             </div>
           </div>
         </article>
