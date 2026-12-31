@@ -196,10 +196,22 @@ function switchCardImg(id, idx) {
     const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwczeQDvesKfYSbrGT5IBjxbPM-5b3StxDPuVbG2mNfgtMmnTabTPQ7SYvbO6L1DLmm/exec';
 
 function trackAndOpenWhatsApp(item) {
+  if (!item) {
+    alert("પ્રોડક્ટની માહિતી મળી નથી. પેજ રિફ્રેશ કરો.");
+    return;
+  }
+  const cleanPhone = String(item.phone || "").replace(/\D/g, "");
+  const phoneWithCode = cleanPhone.startsWith("91") ? cleanPhone : `91${cleanPhone}`;
+  if (phoneWithCode.length < 12) {
+    alert("ડીલરનો WhatsApp નંબર બરાબર નથી.");
+    return;
+  }
+  const itemName = item.title || item.name || "";
   const text = encodeURIComponent(
-    `નમસ્તે, મેં Vav Tharad Mobile Hub પર આ ફોન જોયો છે: ${item.name} (₹${item.price}) | કોડ: ${item.id}. શું આ ઉપલબ્ધ છે?`
+    `નમસ્તે, મેં Vav Tharad Mobile Hub પર આ ફોન જોયો છે: ${itemName} (₹${item.price}) | કોડ: ${item.id}. શું આ ઉપલબ્ધ છે?`
   );
-  const waUrl = `https://wa.me/${item.phone}?text=${text}`;
+  const waUrl = `https://wa.me/${phoneWithCode}?text=${text}`;
+ 
 
   if (SHEET_URL && !SHEET_URL.includes('YOUR_APPS_SCRIPT')) {
     fetch(SHEET_URL, {
